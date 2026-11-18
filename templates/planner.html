@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carry-On Stylist</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='stylist.css') }}">
+  <script defer src="{{ url_for('static', filename='planner.js') }}"></script>
+</head>
+<body>
+  <header class="mast"><div class="wordmark"><span class="tag" aria-hidden="true"></span>Carry-On Stylist</div><span class="mode">{{ 'Local demo' if mode == 'demo' else 'Azure mode' }}</span></header>
+  <main>
+    <figure>
+      <img id="garment" src="{{ url_for('static', filename='oxford.jpg') }}" width="768" height="768" alt="Pale blue striped Oxford shirt folded on oatmeal linen">
+      <figcaption><span class="eyebrow">Anchor garment</span><strong id="garment-name">Blue Oxford shirt</strong></figcaption>
+    </figure>
+    <section id="plan" aria-labelledby="plan-title">
+      <h1 id="plan-title">Plan an outfit.</h1>
+      <p class="lede">{{ 'Start with the sample shirt. Choose where you’ll wear it.' if mode == 'demo' else 'Choose a garment photo and tell us where you’ll wear it.' }}</p>
+      <form id="outfit-form">
+        {% if mode == 'azure' %}
+        <label class="photo-label">Garment photo <input type="file" name="photo" accept="image/jpeg,image/png"></label>
+        {% endif %}
+        <fieldset>
+          <legend class="eyebrow">Trip setting</legend>
+          {% for value, label in [('city', 'City weekend'), ('coast', 'Coastal getaway'), ('dinner', 'Dinner out')] %}
+          <label class="trip"><input type="radio" name="trip" value="{{ value }}" {% if loop.first %}checked{% endif %}><span>{{ label }}</span><small>{{ trips[value].weather | capitalize }} · {{ trips[value].dress | capitalize }}</small></label>
+          {% endfor %}
+        </fieldset>
+        <button type="submit" id="submit">Build my outfit <span aria-hidden="true">→</span></button>
+        <p role="alert" id="error" hidden></p>
+      </form>
+    </section>
+    <section id="result" aria-labelledby="result-title" hidden>
+      <p class="eyebrow" id="setting"></p><h1 id="result-title" tabindex="-1">Your packing list.</h1>
+      <p class="lede" id="advice"></p>
+      <ul id="pieces"></ul>
+      <button type="button" id="edit">Change trip <span aria-hidden="true">↺</span></button>
+    </section>
+  </main>
+</body>
+</html>

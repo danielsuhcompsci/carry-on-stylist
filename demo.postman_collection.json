@@ -1,0 +1,28 @@
+{
+  "info": {
+    "name": "Carry-On Stylist",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{"key": "base_url", "value": "http://127.0.0.1:8000"}],
+  "item": [
+    {
+      "name": "Health check",
+      "request": {"method": "GET", "url": "{{base_url}}/healthz"},
+      "event": [{"listen": "test", "script": {"exec": ["pm.response.to.have.status(200);", "pm.expect(pm.response.json().status).to.eql('ok');"]}}]
+    },
+    {
+      "name": "Style a garment for the city",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/outfits",
+        "body": {"mode": "formdata", "formdata": [{"key": "trip", "value": "city", "type": "text"}, {"key": "photo", "type": "file", "src": "sample-shirt.png"}]}
+      },
+      "event": [{"listen": "test", "script": {"exec": ["pm.response.to.have.status(200);", "pm.expect(pm.response.json().catalog_matches.length).to.be.above(0);"]}}]
+    },
+    {
+      "name": "Reject missing image",
+      "request": {"method": "POST", "url": "{{base_url}}/api/outfits", "body": {"mode": "formdata", "formdata": [{"key": "trip", "value": "city", "type": "text"}]}},
+      "event": [{"listen": "test", "script": {"exec": ["pm.response.to.have.status(400);"]}}]
+    }
+  ]
+}

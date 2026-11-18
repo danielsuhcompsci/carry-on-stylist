@@ -1,0 +1,15 @@
+[project]
+name = "carry-on-stylist"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "azure-identity>=1.25,<2",
+    "azure-monitor-opentelemetry>=1.8,<2",
+    "flask>=3.1,<4",
+    "gunicorn>=26,<27",
+    "openai>=2,<3",
+    "pandas>=2.3,<3",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]

@@ -1,0 +1,16 @@
+id,piece,category,palette,dress,weather
+T1,White cotton tee,top,neutral,casual,warm
+T2,Cream merino crewneck,top,warm,casual,cool
+T3,Pale blue Oxford shirt,top,cool,smart,all
+T4,White linen button-down,top,neutral,smart,warm
+T5,Charcoal mock neck,top,neutral,smart,cool
+B1,Indigo straight jeans,bottom,cool,casual,all
+B2,Olive utility pants,bottom,warm,casual,cool
+B3,Sand linen trousers,bottom,warm,smart,warm
+B4,Charcoal tailored trousers,bottom,neutral,smart,all
+B5,Ecru shorts,bottom,neutral,casual,warm
+S1,White walking sneakers,shoes,neutral,casual,all
+S2,Dark brown loafers,shoes,warm,smart,all
+S3,Black Chelsea boots,shoes,neutral,smart,cool
+L1,Navy chore jacket,layer,cool,casual,cool
+L2,Stone travel blazer,layer,neutral,smart,cool

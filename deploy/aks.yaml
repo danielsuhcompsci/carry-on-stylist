@@ -1,0 +1,75 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: carry-on-stylist
+  annotations:
+    azure.workload.identity/client-id: "__AZURE_CLIENT_ID__"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: carry-on-stylist
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: carry-on-stylist
+  template:
+    metadata:
+      labels:
+        app: carry-on-stylist
+        azure.workload.identity/use: "true"
+    spec:
+      serviceAccountName: carry-on-stylist
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: stylist
+          image: "__ACR_IMAGE__"
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: carry-on-stylist
+            - secretRef:
+                name: carry-on-stylist-monitor
+          env:
+            - name: STYLIST_MODE
+              value: azure
+            - name: OTEL_SERVICE_NAME
+              value: carry-on-stylist
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: carry-on-stylist
+spec:
+  selector:
+    app: carry-on-stylist
+  ports:
+    - port: 8000
+      targetPort: 8000

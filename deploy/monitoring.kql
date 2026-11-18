@@ -1,0 +1,21 @@
+// Run each query separately in the Application Insights Logs view.
+// Flask HTTP traffic, error rate and latency
+requests
+| where timestamp > ago(1h) and cloud_RoleName == "carry-on-stylist"
+| where url endswith "/api/outfits"
+| summarize requests=count(), failures=countif(success == false), p95=percentile(duration, 95)
+  by bin(timestamp, 5m)
+
+// Trace the vision, wardrobe lookup, and recommendation steps
+dependencies
+| where timestamp > ago(1h) and cloud_RoleName == "carry-on-stylist"
+| where name startswith "stylist."
+| project timestamp, operation_Id, name, duration, success, customDimensions
+| order by timestamp desc
+
+// Custom application/model metrics, split by the recorded dimensions
+customMetrics
+| where timestamp > ago(1h) and cloud_RoleName == "carry-on-stylist"
+| where name startswith "stylist."
+| project timestamp, name, value, valueSum, valueCount, customDimensions
+| order by timestamp desc
