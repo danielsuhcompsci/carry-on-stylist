@@ -2,7 +2,7 @@
 
 ![The local planner packs a blazer for dinner, then shorts for the coast, around the same blue Oxford shirt](docs/demo.gif)
 
-Pack around one garment. Choose a trip and get a packing list from a 15-piece wardrobe, filtered by palette, weather, and dress code. The local demo uses a sample shirt with a fixed garment profile and runs without Azure credentials.
+Pack around one garment. Choose a trip and get a packing list from a 15-piece wardrobe, filtered by palette, weather, and dress code.
 
 ## Run locally
 
@@ -13,11 +13,11 @@ uv sync --locked
 uv run flask --app stylist run --port 8000
 ```
 
-Open **http://127.0.0.1:8000**, choose a trip, and select **Build my outfit**.
+Open **http://127.0.0.1:8000**, choose a trip for the included Oxford shirt, and select **Build my outfit**.
 
-## Azure reference architecture
+## Azure architecture
 
-In Azure mode, the vision model identifies the garment, calls a Pandas wardrobe search, and uses the matches to suggest an outfit.
+With Azure configured, the vision model identifies the garment, calls a Pandas wardrobe search, and uses the matches to suggest an outfit.
 
 ![Flask on AKS calls Azure OpenAI, filters a wardrobe with Pandas, and exports telemetry to Application Insights](docs/architecture.svg)
 
